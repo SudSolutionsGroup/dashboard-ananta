@@ -22,10 +22,14 @@ function App() {
       <BrowserRouter>
         <RouteScrollToTop />
         <Routes>
-          <Route exact path='/' element={<BlankPagePage />} />
           <Route exact path='/sign-in' element={<SignInPage />} />
           
           {/* Rutas protegidas */}
+          <Route path="/" element={
+            <PrivateRoute>
+              <BlankPagePage />
+            </PrivateRoute>
+          } />
           <Route path="/cliente/:id" element={
             <PrivateRoute>
               <ClientePage />
