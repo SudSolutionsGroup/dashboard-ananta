@@ -1,13 +1,22 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react/dist/iconify.js";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import ThemeToggleButton from "../helper/ThemeToggleButton";
+import { useAuth } from "../context/AuthContext"; // Importa el hook
 
 const MasterLayout = ({ children }) => {
   let [sidebarActive, seSidebarActive] = useState(false);
   let [mobileMenu, setMobileMenu] = useState(false);
-  const location = useLocation(); // Hook to get the current route
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { logout, user } = useAuth(); // Obtén las funciones del contexto
+
+  // Función para cerrar sesión
+  const handleLogout = () => {
+    logout(); // Llama al método logout del contexto
+    navigate('/sign-in', { replace: true }); // Redirige al login
+  };
 
   useEffect(() => {
     const handleDropdownClick = (event) => {
@@ -209,12 +218,11 @@ const MasterLayout = ({ children }) => {
                 to='/email'
                 className={(navData) => (navData.isActive ? "active-page" : "")}
               >
-                                <Icon icon='mage:email' className='menu-icon' />
-
+                <Icon icon='mage:email' className='menu-icon' />
                 <span>Email</span>
               </NavLink>
             </li>
-                        <li className='dropdown'>
+            <li className='dropdown'>
               <Link to='#'>
                 <Icon
                   icon='flowbite:users-group-outline'
@@ -290,9 +298,7 @@ const MasterLayout = ({ children }) => {
                 {/* ThemeToggleButton */}
                 <ThemeToggleButton />
                 
-                {/* Language dropdown end */}
-                {/* Message dropdown end */}
-                {/* Notification dropdown end */}
+                {/* Profile dropdown */}
                 <div className='dropdown'>
                   <button
                     className='d-flex justify-content-center align-items-center rounded-circle'
@@ -309,10 +315,10 @@ const MasterLayout = ({ children }) => {
                     <div className='py-12 px-16 radius-8 bg-primary-50 mb-16 d-flex align-items-center justify-content-between gap-2'>
                       <div>
                         <h6 className='text-lg text-primary-light fw-semibold mb-2'>
-                          Administrador
+                          {user?.nombre || 'Administrador'}
                         </h6>
                         <span className='text-secondary-light fw-medium text-sm'>
-                          Admin
+                          {user?.rol || 'Admin'}
                         </span>
                       </div>
                       <button type='button' className='hover-text-danger'>
@@ -323,20 +329,19 @@ const MasterLayout = ({ children }) => {
                       </button>
                     </div>
                     <ul className='to-top-list'>
-
                       <li>
-                        <Link
-                          className='dropdown-item text-black px-0 py-8 hover-bg-transparent hover-text-danger d-flex align-items-center gap-3'
-                          to='#'
+                        <button
+                          onClick={handleLogout}
+                          className='dropdown-item text-black px-0 py-8 hover-bg-transparent hover-text-danger d-flex align-items-center gap-3 w-100 border-0 bg-transparent'
+                          style={{ textAlign: 'left', cursor: 'pointer' }}
                         >
                           <Icon icon='lucide:power' className='icon text-xl' />{" "}
-                          Log Out
-                        </Link>
+                          Cerrar sesión
+                        </button>
                       </li>
                     </ul>
                   </div>
                 </div>
-                {/* Profile dropdown end */}
               </div>
             </div>
           </div>
