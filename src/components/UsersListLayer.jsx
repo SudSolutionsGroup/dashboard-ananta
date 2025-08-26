@@ -206,7 +206,7 @@ const UsersListLayer = () => {
       <div className='card basic-data-table'>
         <div className='card-header d-flex justify-content-between align-items-center'>
           <h5 className='card-title mb-0'>Usuarios registrados</h5>
-          <Link to="/usuarios/nuevo" className="btn btn-primary">
+          <Link to="/add-user" className="btn btn-primary">
             <Icon icon="material-symbols:add" className="me-2" />
             Nuevo usuario
           </Link>
