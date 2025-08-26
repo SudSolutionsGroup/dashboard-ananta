@@ -1,10 +1,8 @@
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { Link } from "react-router-dom";
 import axios from 'axios';
-import { useAuth } from '../context/AuthContext';
 
 const SignInLayer = () => {
   const [formData, setFormData] = useState({
@@ -14,7 +12,6 @@ const SignInLayer = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const { login } = useAuth(); // Usa la función login del contexto
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -35,12 +32,12 @@ const SignInLayer = () => {
         password: formData.password
       });
 
-      // Usa la función login del contexto en lugar de localStorage directamente
-      login(response.data.token, response.data.usuario);
+      // Guardar token en localStorage
+      localStorage.setItem('token', response.data.token);
+      localStorage.setItem('user', JSON.stringify(response.data.usuario));
 
-      // Redirigir al dashboard
-      navigate('/', { replace: true });
-      
+      // Redirigir al dashboard o página principal
+      navigate('/');
     } catch (err) {
       setError(err.response?.data?.error || 'Error al iniciar sesión');
     } finally {
