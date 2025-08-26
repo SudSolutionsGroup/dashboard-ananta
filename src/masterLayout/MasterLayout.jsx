@@ -358,7 +358,7 @@ const MasterLayout = ({ children }) => {
             </div>
             <div className='col-auto'>
               <p className='mb-0'>
-                Made by <span className='text-primary-600'>wowtheme7</span>
+                <span className='text-primary-600'>Sud Solutions</span>
               </p>
             </div>
           </div>
