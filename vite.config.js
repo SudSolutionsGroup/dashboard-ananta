@@ -7,5 +7,5 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false
   },
-  base: './' // ← Añade esta línea
+  base: '/' // ← Añade esta línea
 })
