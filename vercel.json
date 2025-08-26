@@ -18,6 +18,11 @@
       "continue": true
     },
     {
+      "src": "/(.*\\.\\w+$)",
+      "dest": "/$1",
+      "continue": true
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }
