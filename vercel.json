@@ -19,9 +19,9 @@
       "dest": "/dist/$1"
     },
     {
-      "src": "/(.*)",
+      "src": "/((?!assets/).*)",
       "dest": "/dist/index.html",
-      "status": 200 
+      "status": 200
     }
   ]
 }
