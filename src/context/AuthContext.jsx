@@ -1,41 +1,31 @@
+// context/AuthContext.jsx
 import { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
 
 const AuthContext = createContext();
+
+export const useAuth = () => {
+  return useContext(AuthContext);
+};
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const token = localStorage.getItem('token');
-        if (token) {
-          // Verificar token con el backend si es necesario
-          const userData = JSON.parse(localStorage.getItem('user'));
-          setUser(userData);
-        }
-      } catch (error) {
-        console.error('Error checking auth:', error);
-        logout();
-      } finally {
-        setLoading(false);
-      }
-    };
+    // Verificar autenticación al inicializar
+    const token = localStorage.getItem('token');
+    const userData = localStorage.getItem('user');
 
-    checkAuth();
+    if (token && userData) {
+      setUser(JSON.parse(userData));
+    }
+    setLoading(false);
   }, []);
 
-  const login = async (username, password) => {
-    const response = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login`, {
-      username,
-      password
-    });
-    
-    localStorage.setItem('token', response.data.token);
-    localStorage.setItem('user', JSON.stringify(response.data.usuario));
-    setUser(response.data.usuario);
+  const login = (token, userData) => {
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(userData));
+    setUser(userData);
   };
 
   const logout = () => {
@@ -44,11 +34,16 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  const value = {
+    user,
+    loading,
+    login,
+    logout
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );
 };
-
-export const useAuth = () => useContext(AuthContext);
