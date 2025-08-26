@@ -26,23 +26,22 @@ const SignInLayer = () => {
     setLoading(true);
     setError('');
 
-    try {
-      const response = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login`, {
-        username: formData.username,
-        password: formData.password
-      });
+try {
+  const response = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login`, {
+    username: formData.username,
+    password: formData.password
+  });
 
-      // Guardar token en localStorage
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('user', JSON.stringify(response.data.usuario));
-
-      // Redirigir al dashboard o página principal
-      navigate('/');
-    } catch (err) {
-      setError(err.response?.data?.error || 'Error al iniciar sesión');
-    } finally {
-      setLoading(false);
-    }
+  localStorage.setItem('token', response.data.token);
+  localStorage.setItem('user', JSON.stringify(response.data.usuario));
+  
+  // Actualizar el contexto de autenticación
+  // Esto es importante para que PrivateRoute detecte el cambio
+  window.location.href = '/'; // Redirección forzada
+  // O mejor: usar navigate y actualizar el estado
+} catch (err) {
+  setError(err.response?.data?.error || 'Error al iniciar sesión');
+}
   };
 
   return (
