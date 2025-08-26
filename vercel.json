@@ -11,17 +11,32 @@
   ],
   "routes": [
     {
+      "src": "/static/(.*)",
+      "dest": "/dist/static/$1"
+    },
+    {
       "src": "/assets/(.*)",
       "dest": "/dist/assets/$1"
     },
     {
-      "src": "/(.*)",
-      "dest": "/dist/$1"
+      "src": "/favicon.ico",
+      "dest": "/dist/favicon.ico"
     },
     {
-      "src": "/((?!assets/).*)",
-      "dest": "/dist/index.html",
-      "status": 200
+      "src": "/logo192.png",
+      "dest": "/dist/logo192.png"
+    },
+    {
+      "src": "/logo512.png",
+      "dest": "/dist/logo512.png"
+    },
+    {
+      "src": "/manifest.json",
+      "dest": "/dist/manifest.json"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/dist/index.html"
     }
   ]
 }
