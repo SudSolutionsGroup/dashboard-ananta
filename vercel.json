@@ -5,38 +5,39 @@
       "src": "package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "dist"
+        "distDir": "dist",
+        "cleanUrls": true
       }
     }
   ],
   "routes": [
     {
       "src": "/static/(.*)",
-      "dest": "/dist/static/$1"
+      "dest": "/dist/static/$1",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
     },
     {
       "src": "/assets/(.*)",
-      "dest": "/dist/assets/$1"
+      "dest": "/dist/assets/$1",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
     },
     {
-      "src": "/favicon.ico",
-      "dest": "/dist/favicon.ico"
-    },
-    {
-      "src": "/logo192.png",
-      "dest": "/dist/logo192.png"
-    },
-    {
-      "src": "/logo512.png",
-      "dest": "/dist/logo512.png"
-    },
-    {
-      "src": "/manifest.json",
-      "dest": "/dist/manifest.json"
+      "src": "/.*\\.(ico|png|jpg|jpeg|gif|svg|css|js|json|webmanifest)$",
+      "dest": "/dist/$0",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
     },
     {
       "src": "/(.*)",
-      "dest": "/dist/index.html"
+      "dest": "/dist/index.html",
+      "headers": {
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      }
     }
   ]
 }
