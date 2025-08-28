@@ -5,18 +5,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'dist',
-    sourcemap: false,
-    // Añade esta configuración
-    rollupOptions: {
-      output: {
-        chunkFileNames: 'assets/js/[name]-[hash].js',
-        entryFileNames: 'assets/js/[name]-[hash].js',
-        assetFileNames: 'assets/[ext]/[name]-[hash].[ext]'
-      }
-    }
+    sourcemap: false
   },
-  base: '/', // Asegúrate de que es '/'
-  server: {
-    port: 3000
-  }
+  base: '/' // ← Añade esta línea
 })
