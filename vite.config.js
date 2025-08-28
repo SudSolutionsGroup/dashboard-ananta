@@ -5,7 +5,17 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'dist',
-    sourcemap: false
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        chunkFileNames: 'assets/js/[name]-[hash].js',     // ← Así tal cual
+        entryFileNames: 'assets/js/[name]-[hash].js',    // ← Así tal cual  
+        assetFileNames: 'assets/[ext]/[name]-[hash].[ext]' // ← Así tal cual
+      }
+    }
   },
-  base: '/' // ← Añade esta línea
+  base: '/',
+  server: {
+    port: 3000
+  }
 })
