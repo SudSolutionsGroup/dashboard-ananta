@@ -14,6 +14,7 @@ import { AuthProvider } from './context/AuthContext';
 import PrivateRoute from "./components/PrivateRoute";
 import AddUserPage from "./pages/AddUserPage";
 import UsersListPage from "./pages/UsersListPage";
+import VideosListPage from "./pages/VideosListPage";
 
 
 function App() {
@@ -75,9 +76,9 @@ function App() {
               <TransaccionesPage />
             </PrivateRoute>
           } />
-          <Route path="/transacciones/cliente/:id" element={
+          <Route path="/videos-list" element={
             <PrivateRoute>
-              <TransaccionPage />
+              <VideosListPage />
             </PrivateRoute>
           } />
         </Routes>

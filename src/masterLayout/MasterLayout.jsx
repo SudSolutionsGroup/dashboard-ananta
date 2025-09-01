@@ -117,17 +117,17 @@ const MasterLayout = ({ children }) => {
         <div>
           <Link to='/' className='sidebar-logo'>
             <img
-              src='assets/images/logo copy.png'
+              src='/assets/images/logo copy.png'
               alt='site logo'
               className='light-logo'
             />
             <img
-              src='assets/images/logo copy.png'
+              src='/assets/images/logo copy.png'
               alt='site logo'
               className='dark-logo'
             />
             <img
-              src='assets/images/logo copy.png'
+              src='/assets/images/logo copy.png'
               alt='site logo'
               className='logo-icon'
             />
@@ -222,6 +222,15 @@ const MasterLayout = ({ children }) => {
                 <span>Email</span>
               </NavLink>
             </li>
+            <li>
+              <NavLink
+                to='/videos-list'
+                className={(navData) => (navData.isActive ? "active-page" : "")}
+              >
+                <Icon icon='mage:youtube' className='menu-icon' />
+                <span>Videos</span>
+              </NavLink>
+            </li>
             <li className='dropdown'>
               <Link to='#'>
                 <Icon
@@ -306,7 +315,7 @@ const MasterLayout = ({ children }) => {
                     data-bs-toggle='dropdown'
                   >
                     <img
-                      src='assets/images/LOGOANANTA.png'
+                      src='/assets/images/LOGOANANTA.png'
                       alt='image_user'
                       className='w-40-px h-40-px object-fit-cover rounded-circle'
                     />

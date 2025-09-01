@@ -17,7 +17,7 @@ export default defineConfig({
   },
   base: '/',
   server: {
-    port: 3000
+    port: 5174
   },
   // Asegurar que los archivos estáticos se copien
   publicDir: 'public'
