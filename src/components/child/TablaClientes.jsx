@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import $ from "jquery";
+import "datatables.net-dt/css/dataTables.dataTables.min.css";
 import "datatables.net-dt";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { Link } from "react-router-dom";
@@ -14,6 +15,8 @@ const TablaClientes = () => {
   const [filtroEstado, setFiltroEstado] = useState('todos');
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [clienteToDelete, setClienteToDelete] = useState(null);
+  const tableRef = useRef(null);
+  const dataTable = useRef(null);
 
   useEffect(() => {
     fetchClientes();
@@ -28,8 +31,8 @@ const TablaClientes = () => {
       }
       const data = await response.json();
       const sortedData = data.sort((a, b) => 
-  new Date(b.fecha_contacto).getTime() - new Date(a.fecha_contacto).getTime()
-);
+        new Date(b.fecha_contacto).getTime() - new Date(a.fecha_contacto).getTime()
+      );
       setClientes(sortedData);
       setFilteredClientes(sortedData);
     } catch (err) {
@@ -53,18 +56,34 @@ const TablaClientes = () => {
   }, [filtroEstado, clientes]);
 
   useEffect(() => {
-    if (filteredClientes.length > 0) {
-      const table = $("#dataTable").DataTable({
-        pageLength: 10,
-        order: [[2, 'asc']],
-        columnDefs: [
-          { targets: [2], type: 'date' }
-        ]
-      });
-      return () => {
-        table.destroy(true);
-      };
+    // Destruir DataTable existente si hay uno
+    if (dataTable.current) {
+      dataTable.current.destroy();
+      dataTable.current = null;
     }
+
+    // Inicializar DataTable solo si hay datos
+    if (filteredClientes.length > 0 && tableRef.current) {
+      // Pequeño retraso para asegurar que el DOM esté actualizado
+      setTimeout(() => {
+        dataTable.current = $(tableRef.current).DataTable({
+          pageLength: 10,
+          order: [[2, 'desc']],
+          columnDefs: [
+            { targets: [2], type: 'date' }
+          ],
+          responsive: true,
+          autoWidth: false
+        });
+      }, 0);
+    }
+
+    // Cleanup al desmontar el componente
+    return () => {
+      if (dataTable.current) {
+        dataTable.current.destroy();
+      }
+    };
   }, [filteredClientes]);
 
   const handleDeleteClick = (id_cliente) => {
@@ -84,7 +103,6 @@ const TablaClientes = () => {
         throw new Error('Error al eliminar el cliente');
       }
       
-      // Recargar los datos en lugar de filtrar localmente
       await fetchClientes();
       
     } catch (err) {
@@ -126,12 +144,28 @@ const TablaClientes = () => {
       <div className='card basic-data-table'>
         <div className='card-header d-flex justify-content-between align-items-center'>
           <h5 className='card-title mb-0'>Clientes contactados</h5>
+          <div className="d-flex align-items-center">
+            <label htmlFor="filtroEstado" className="me-2 mb-0">Filtrar por estado:</label>
+            <select 
+              id="filtroEstado"
+              className="form-select form-select-sm"
+              value={filtroEstado}
+              onChange={(e) => setFiltroEstado(e.target.value)}
+              style={{width: 'auto'}}
+            >
+              <option value="todos">Todos</option>
+              <option value="contactados">Contactados</option>
+              <option value="no-contactados">No contactados</option>
+              <option value="pendientes">Pendientes</option>
+            </select>
+          </div>
         </div>
-        <div className='card-body'>
+        <div className='card-body' style={{overflowX: 'auto'}}>
           <table
-            className='table bordered-table mb-0'
+            ref={tableRef}
+            className='table table-striped bordered-table mb-0'
             id='dataTable'
-            data-page-length={10}
+            style={{width: '100%'}}
           >
             <thead>
               <tr>
