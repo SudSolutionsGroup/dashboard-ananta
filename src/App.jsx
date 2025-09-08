@@ -15,6 +15,7 @@ import PrivateRoute from "./components/PrivateRoute";
 import AddUserPage from "./pages/AddUserPage";
 import UsersListPage from "./pages/UsersListPage";
 import VideosListPage from "./pages/VideosListPage";
+import HTMLSenderPage from "./pages/HTMLSenderPage";
 
 
 function App() {
@@ -69,6 +70,11 @@ function App() {
           <Route path="/email" element={
             <PrivateRoute>
               <EmailSenderPage />
+            </PrivateRoute>
+          } />
+          <Route path="/html-sender" element={
+            <PrivateRoute>
+              <HTMLSenderPage />
             </PrivateRoute>
           } />
           <Route path="/transacciones" element={

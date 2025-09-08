@@ -213,13 +213,22 @@ const MasterLayout = ({ children }) => {
                 <span>Transacciones</span>
               </NavLink>
             </li>
-            <li>
+            {/* <li>
               <NavLink
                 to='/email'
                 className={(navData) => (navData.isActive ? "active-page" : "")}
               >
                 <Icon icon='mage:email' className='menu-icon' />
                 <span>Email</span>
+              </NavLink>
+            </li> */}
+            <li>
+              <NavLink
+                to='/html-sender'
+                className={(navData) => (navData.isActive ? "active-page" : "")}
+              >
+                <Icon icon='mage:email' className='menu-icon' />
+                <span>Email Personalizado</span>
               </NavLink>
             </li>
             <li>
