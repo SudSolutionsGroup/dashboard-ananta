@@ -91,87 +91,113 @@ const TablaClientes = () => {
     });
   };
 
-  const columns = useMemo(
-    () => [
-      {
-        header: "ID",
-        accessorKey: "id_cliente",
-      },
-      {
-        header: "Nombre",
-        accessorKey: "nombre_cliente",
-      },
-      {
-        header: "Fecha",
-        accessorKey: "fecha_contacto",
-        cell: (info) =>
-          format(new Date(info.getValue()), "dd MMM yyyy, HH:mm", { locale: es }),
-      },
-      {
-        header: "Producto",
-        accessorKey: "nombre_producto",
-        cell: (info) => (
+const columns = useMemo(
+  () => [
+    {
+      header: "ID",
+      accessorKey: "id_cliente",
+    },
+    {
+      header: "Nombre",
+      accessorKey: "nombre_cliente",
+    },
+    {
+      header: "Fecha",
+      accessorKey: "fecha_contacto",
+      cell: (info) =>
+        format(new Date(info.getValue()), "dd MMM yyyy, HH:mm", { locale: es }),
+    },
+    {
+      header: "Producto",
+      accessorKey: "nombre_producto",
+      cell: (info) => (
+        <Link
+          to={`/${info.getValue().toLowerCase().replace(/\s/g, '-')}`}
+          className="text-success text-decoration-underline"
+        >
+          {info.getValue()}
+        </Link>
+      ),
+    },
+    {
+      header: "Empresa",
+      accessorKey: "empresa",
+      cell: (info) => (
+        <div className="text-truncate" style={{ maxWidth: '150px' }} title={info.getValue()}>
+          {info.getValue()}
+        </div>
+      ),
+    },
+    {
+      header: "Abierto",
+      accessorKey: "opened_at",
+      cell: (info) => (
+        <div className="d-flex justify-content-center">
+          {info.getValue() ? (
+            <Icon 
+              icon="mdi:check-circle" 
+              className="fs-4 text-success" 
+              title="Abierto"
+            />
+          ) : (
+            <Icon 
+              icon="mdi:close-circle" 
+              className="fs-4 text-danger" 
+              title="Cerrado"
+            />
+          )}
+        </div>
+      ),
+    },
+    {
+      header: "País",
+      accessorKey: "nombre_pais",
+      cell: (info) => (
+        <div className="d-flex align-items-center">
+          {info.row.original.id_pais === 1 && <Icon icon="emojione-v1:flag-for-mexico" width="24" />}
+          {info.row.original.id_pais === 2 && <Icon icon="emojione-v1:flag-for-colombia" width="24" />}
+          {info.row.original.id_pais === 3 && <Icon icon="emojione-v1:flag-for-united-states" width="24" />}
+          <span className="ms-2">{info.getValue()}</span>
+        </div>
+      ),
+    },
+    {
+      header: "Estado",
+      accessorKey: "nombre_estado_contacto",
+      cell: (info) => (
+        <span
+          className={`px-24 py-4 rounded-pill fw-medium text-sm ${getEstadoColor(
+            info.row.original.id_estado_contacto
+          )}`}
+        >
+          {info.getValue()}
+        </span>
+      ),
+    },
+    {
+      header: "Acción",
+      id: "acciones",
+      enableSorting: false,
+      cell: (info) => (
+        <div className="d-flex align-items-center gap-2">
           <Link
-            to={`/${info.getValue().toLowerCase().replace(/\s/g, '-')}`}
-            className="text-success text-decoration-underline"
+            to={`/cliente/${info.row.original.id_cliente}`}
+            className="btn btn-sm btn-outline-primary"
           >
-            {info.getValue()}
+            <Icon icon="ic:outline-remove-red-eye" className="fs-5" />
           </Link>
-        ),
-      },
-      {
-        header: "Empresa",
-        accessorKey: "empresa",
-      },
-      {
-        header: "País",
-        accessorKey: "nombre_pais",
-        cell: (info) => (
-          <div className="d-flex align-items-center">
-            {info.row.original.id_pais === 1 && <Icon icon="emojione-v1:flag-for-mexico" width="24" />}
-            {info.row.original.id_pais === 2 && <Icon icon="emojione-v1:flag-for-colombia" width="24" />}
-            {info.row.original.id_pais === 3 && <Icon icon="emojione-v1:flag-for-united-states" width="24" />}
-            <span className="ms-2">{info.getValue()}</span>
-          </div>
-        ),
-      },
-      {
-        header: "Estado",
-        accessorKey: "nombre_estado_contacto",
-        cell: (info) => (
-          <span
-            className={`px-24 py-4 rounded-pill fw-medium text-sm ${getEstadoColor(
-              info.row.original.id_estado_contacto
-            )}`}
+          <button
+            onClick={() => confirmDelete(info.row.original)}
+            className="btn btn-sm btn-outline-danger"
           >
-            {info.getValue()}
-          </span>
-        ),
-      },
-      {
-        header: "Acción",
-        id: "acciones",
-        enableSorting: false,
-        cell: (info) => (
-          <div className="d-flex align-items-center gap-2">
-            <Link
-              to={`/cliente/${info.row.original.id_cliente}`}
-              className="btn btn-sm btn-outline-primary"
-            >
-              <Icon icon="ic:outline-remove-red-eye" className="fs-5" />
-            </Link>
-            <button
-              onClick={() => confirmDelete(info.row.original)}
-              className="btn btn-sm btn-outline-danger"
-            >
-              <Icon icon="ic:outline-delete" className="fs-5" />
-            </button>
-          </div>
-        ),
-      },
-    ],
-    []
-  );
+            <Icon icon="ic:outline-delete" className="fs-5" />
+          </button>
+        </div>
+      ),
+    },
+  ],
+  []
+);
 
   const table = useReactTable({
     data: clientes,

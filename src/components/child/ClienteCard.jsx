@@ -17,6 +17,7 @@ function ClienteCard({ clienteId }) {
   const [sendingEmail, setSendingEmail] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [updateSuccess, setUpdateSuccess] = useState(false);
+  const [showEmailDetails, setShowEmailDetails] = useState(false);
 
   useEffect(() => {
     const fetchCliente = async () => {
@@ -250,6 +251,63 @@ function ClienteCard({ clienteId }) {
                   </span>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* Sección de información de correo electrónico */}
+          {cliente.email_id && (
+            <div className="mt-4">
+              <button 
+                className="btn btn-sm btn-outline-secondary d-flex align-items-center"
+                onClick={() => setShowEmailDetails(!showEmailDetails)}
+              >
+                <Icon icon={showEmailDetails ? "mdi:eye-off" : "mdi:eye"} className="me-1" />
+                {showEmailDetails ? 'Ocultar' : 'Mostrar'} detalles del correo
+              </button>
+              
+              {showEmailDetails && (
+                <div className="card mt-2 border-0 shadow-sm">
+                  <div className="card-header bg-light">
+                    <h6 className="mb-0 fw-bold">Información del correo enviado</h6>
+                  </div>
+                  <div className="card-body">
+                    <div className="row">
+                      <div className="col-md-6">
+                        {/* <p><strong>ID del correo:</strong> {cliente.email_id}</p> */}
+                        <p><strong>Asunto:</strong> {cliente.subject}</p>
+                        <p><strong>Enviado el:</strong> {format(new Date(cliente.sent_at), "dd MMM yyyy, HH:mm", { locale: es })}</p>
+                        <p><strong>Estado:</strong>
+                          {cliente.opened_at ? (
+                            <span className="badge bg-success ms-2">
+                              <Icon icon="mdi:check-circle" className="me-1" />
+                              Abierto
+                            </span>
+                          ) : (
+                            <span className="badge bg-secondary ms-2">
+                              <Icon icon="mdi:close-circle" className="me-1" />
+                              No abierto
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                      <div className="col-md-6">
+                        {cliente.opened_at && (
+                          <>
+                            <p><strong>Abierto el:</strong> {format(new Date(cliente.opened_at), "dd MMM yyyy, HH:mm", { locale: es })}</p>
+                            <p><strong>Veces abierto:</strong> {cliente.opened_count || 1}</p>
+                            <p><strong>Dirección IP:</strong> {cliente.ip_address}</p>
+                            <p><strong>Navegador/SO:</strong> 
+                              <span className="small ms-2 text-muted d-block">
+                                {cliente.user_agent}
+                              </span>
+                            </p>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
