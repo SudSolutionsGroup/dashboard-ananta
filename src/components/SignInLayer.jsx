@@ -41,6 +41,8 @@ try {
   // O mejor: usar navigate y actualizar el estado
 } catch (err) {
   setError(err.response?.data?.error || 'Error al iniciar sesión');
+  // Sin esto el botón se quedaba en "Iniciando sesión..." y no dejaba reintentar.
+  setLoading(false);
 }
   };
 
