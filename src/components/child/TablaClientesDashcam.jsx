@@ -5,6 +5,7 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 import { Link } from "react-router-dom";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { authFetch } from "../../helper/apiAuth";
 
 const TablaClientesDashcam = () => {
   const [clientes, setClientes] = useState([]);
@@ -22,7 +23,7 @@ const TablaClientesDashcam = () => {
   const fetchClientes = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/clientes/dashcam`);
+      const response = await authFetch(`${import.meta.env.VITE_API_URL}/clientes/dashcam`);
       if (!response.ok) {
         throw new Error('Error al obtener los datos');
       }
@@ -76,7 +77,7 @@ const TablaClientesDashcam = () => {
     if (!clienteToDelete) return;
     
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/clientes/${clienteToDelete}`, {
+      const response = await authFetch(`${import.meta.env.VITE_API_URL}/clientes/${clienteToDelete}`, {
         method: 'DELETE'
       });
       
