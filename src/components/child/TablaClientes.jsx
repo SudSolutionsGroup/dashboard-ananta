@@ -12,6 +12,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import BanderaPais from "../../helper/BanderaPais";
 
 const TablaClientes = () => {
   const [clientes, setClientes] = useState([]);
@@ -154,9 +155,7 @@ const columns = useMemo(
       accessorKey: "nombre_pais",
       cell: (info) => (
         <div className="d-flex align-items-center">
-          {info.row.original.id_pais === 1 && <Icon icon="emojione-v1:flag-for-mexico" width="24" />}
-          {info.row.original.id_pais === 2 && <Icon icon="emojione-v1:flag-for-colombia" width="24" />}
-          {info.row.original.id_pais === 3 && <Icon icon="emojione-v1:flag-for-united-states" width="24" />}
+          <BanderaPais idPais={info.row.original.id_pais} />
           <span className="ms-2">{info.getValue()}</span>
         </div>
       ),
