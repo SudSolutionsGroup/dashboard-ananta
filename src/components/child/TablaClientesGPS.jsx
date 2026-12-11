@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { authFetch } from "../../helper/apiAuth";
+import BanderaPais from "../../helper/BanderaPais";
 
 const TablaClientesGPS = () => {
   const [clientes, setClientes] = useState([]);
@@ -163,15 +164,7 @@ const TablaClientesGPS = () => {
                   <td>{cliente.nombre_producto}</td>
                   <td>{cliente.empresa}</td>
                   <td>
-                    {cliente.id_pais === 1 && (
-                      <Icon icon="emojione-v1:flag-for-mexico" width="24" />
-                    )}
-                    {cliente.id_pais === 2 && (
-                      <Icon icon="emojione-v1:flag-for-colombia" width="24" />
-                    )}
-                    {cliente.id_pais === 3 && (
-                      <Icon icon="emojione-v1:flag-for-united-states" width="24" />
-                    )}
+                    <BanderaPais idPais={cliente.id_pais} />
                     <span style={{ marginLeft: 8 }}>{cliente.nombre_pais}</span>
                   </td>
                   <td>

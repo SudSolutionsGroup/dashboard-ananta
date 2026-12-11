@@ -3,6 +3,7 @@ import axios from 'axios';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Icon } from "@iconify/react/dist/iconify.js";
+import BanderaPais from "../../helper/BanderaPais";
 
 function ClienteCard({ clienteId }) {
   const [cliente, setCliente] = useState(null);
@@ -176,9 +177,7 @@ function ClienteCard({ clienteId }) {
               />
             </div>
 
-            {cliente.id_pais === 1 && <Icon icon="emojione-v1:flag-for-mexico" width="28" />}
-            {cliente.id_pais === 2 && <Icon icon="emojione-v1:flag-for-colombia" width="28" />}
-            {cliente.id_pais === 3 && <Icon icon="emojione-v1:flag-for-united-states" width="28" />}
+            <BanderaPais idPais={cliente.id_pais} width={28} />
           </div>
         </div>
 
